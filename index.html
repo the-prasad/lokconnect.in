@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lokconnect Media Agency</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+/* --- General Styles --- */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    background: #fefefe;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+a { text-decoration: none; }
+
+/* --- Hero Section --- */
+.hero {
+    background: linear-gradient(135deg,#ff416c,#ff4b2b);
+    color: #fff;
+    padding: 120px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.3);
+}
+.hero p {
+    font-size: 1.2rem;
+    margin: 20px 0 40px;
+}
+.hero .btn {
+    padding: 14px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+.hero .btn:hover { transform: scale(1.05); }
+
+/* Scroll down arrow */
+.hero .scroll-down {
+    display: inline-block;
+    margin-top: 40px;
+    width: 30px; height: 50px;
+    border: 2px solid #fff;
+    border-radius: 50px;
+    position: relative;
+}
+.hero .scroll-down::after {
+    content:'';
+    width: 6px; height: 6px;
+    background: #fff;
+    display: block;
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    animation: scroll 1.5s infinite;
+}
+@keyframes scroll {
+    0% { top:10px; opacity:1; }
+    50% { top:25px; opacity:0; }
+    100% { top:10px; opacity:1; }
+}
+
+/* Floating shapes */
+.hero::before, .hero::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.2;
+    background: #fff;
+    animation: float 10s infinite;
+}
+.hero::before { width: 150px; height: 150px; top: 10%; left: 5%; }
+.hero::after { width: 250px; height: 250px; bottom: -50px; right: -50px; }
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+/* --- Section Titles --- */
+.section { padding: 80px 20px; }
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 { font-size: 2.5rem; font-weight: 700; position: relative; display: inline-block; }
+.section-title h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 10px auto 0;
+    background: #ff4b2b;
+    border-radius: 2px;
+}
+
+/* --- Services --- */
+.services .service-box {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    padding: 25px 20px;
+    margin-bottom: 30px;
+    transition: transform 0.4s, box-shadow 0.4s;
+    position: relative;
+}
+.services .service-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+.services .icon {
+    font-size: 2.5rem;
+    color: #fff;
+    background: linear-gradient(135deg,#ff416c,#ff4b2b);
+    padding: 15px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+/* --- Founders Carousel --- */
+#founders .carousel-item img {
+    border: 5px solid #fff;
+    border-radius: 20px;
+    transition: transform 0.5s;
+}
+#founders .carousel-item:hover img {
+    transform: scale(1.05);
+}
+.founder-social {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    opacity: 0;
+    transition: 0.3s;
+}
+.carousel-item:hover .founder-social { opacity: 1; }
+.founder-social a { color: #fff; font-size: 1.2rem; transition:0.3s; }
+.founder-social a:hover { color: #ffe3e3; }
+
+/* --- Team --- */
+#team .card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+#team .card:hover { transform: scale(1.03); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+#team .card img { width: 100%; height: 250px; object-fit: cover; }
+#team .card-body { padding: 15px; }
+#team .card-body h5 { font-weight: 600; margin-top: 10px; }
+
+/* --- Contact Form --- */
+.contact-form {
+    background: rgba(255,255,255,0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.contact-form input, .contact-form textarea {
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 12px;
+    margin-bottom: 15px;
+    width: 100%;
+    transition: 0.3s;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: #ff4b2b;
+    box-shadow: 0 0 10px rgba(255,75,43,0.3);
+}
+.btn-danger {
+    background: linear-gradient(135deg,#ff416c,#ff4b2b);
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-danger:hover { background: linear-gradient(135deg,#ff4b2b,#ff416c); }
+
+/* --- Footer --- */
+.footer {
+    background: #222;
+    color: #ccc;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 0.9rem;
+}
+.footer a { color: #ff4b2b; transition: 0.3s; }
+.footer a:hover { color: #fff; }
+.footer .social-icons a { font-size: 1.3rem; margin: 0 8px; }
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.1rem; }
+    .section-title h2 { font-size: 2rem; }
+}
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .hero p { font-size: 1rem; }
+    .services .icon { font-size: 2rem; padding: 12px; }
+}
+@media (max-width: 576px) {
+    .hero { padding: 80px 15px; }
+    .section { padding: 60px 15px; }
+    .services .service-box { padding: 20px 15px; }
+    .team .card-body { padding: 10px; }
+    .hero .btn { padding: 12px 25px; font-size: 0.9rem; }
+}
+</style>
+
+<!-- Add hover effect -->
+<style>
+.service-box:hover {
+    transform: translateY(-10px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+</style>
+
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero" id="home" style="background: linear-gradient(135deg,#ff416c,#ff4b2b); color:#fff; padding:120px 20px; position:relative; overflow:hidden;">
+    <div class="container text-center">
+        <h1 style="font-size:3rem; font-weight:700; text-shadow:2px 2px 15px rgba(0,0,0,0.3);">
+            Lokconnect Media Agency
+        </h1>
+        <p style="font-size:1.3rem; margin:20px 0 40px;">Smart Branding. Powerful Designs. Real Connections.</p>
+        <a href="#contact" class="btn btn-light" style="padding:14px 35px; font-weight:600; border-radius:50px; transition:0.3s;">
+            Let's Work Together
+        </a>
+    </div>
+
+    <!-- Floating shapes -->
+    <div style="position:absolute; width:150px; height:150px; background: rgba(255,255,255,0.15); border-radius:50%; top:10%; left:5%; animation: float 12s infinite;"></div>
+    <div style="position:absolute; width:250px; height:250px; background: rgba(255,255,255,0.1); border-radius:50%; bottom:-50px; right:-50px; animation: float 15s infinite;"></div>
+
+    <!-- Scroll down indicator -->
+    <div class="scroll-down" style="position:absolute; bottom:30px; left:50%; transform:translateX(-50%); width:30px; height:50px; border:2px solid #fff; border-radius:25px;">
+        <div style="width:6px; height:6px; background:#fff; border-radius:50%; margin:6px auto; animation: scroll 2s infinite;"></div>
+    </div>
+</section>
+
+<!-- About Us -->
+<section class="section" id="about" style="background: linear-gradient(135deg, #fff0f5, #ffe6e1); padding:100px 20px; position:relative; overflow:hidden;">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h2 style="font-size:2.8rem; font-weight:700; color:#ff4b2b;">About Us</h2>
+            <p style="color:#555; max-width:700px; margin:0 auto; font-size:1.1rem;">We are storytellers, brand builders, and digital innovators. Lokconnect bridges the gap between your brand and audience with creative excellence.</p>
+        </div>
+        
+        <div class="row align-items-center mt-5">
+            <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
+                <img src="data:image/jpeg;base64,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" 
+                     alt="About Us" class="img-fluid rounded-4 shadow-lg" style="border-radius:25px;">
+            </div>
+            <div class="col-lg-6 col-md-12">
+                <p style="font-size:1.1rem; line-height:1.8; color:#444; margin-bottom:25px;">
+                    At Lokconnect Media Agency, we craft stories that resonate and create connections that matter. From branding to digital campaigns, we ensure every project reflects innovation, creativity, and impact.
+                </p>
+                <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:15px; font-size:1.05rem;">
+                        ✅ <strong>Creative Strategy:</strong> Tailored approaches to make your brand unforgettable.
+                    </li>
+                    <li style="margin-bottom:15px; font-size:1.05rem;">
+                        ✅ <strong>Brand Identity:</strong> Logos, visuals, and digital presence that speaks for you.
+                    </li>
+                    <li style="margin-bottom:15px; font-size:1.05rem;">
+                        ✅ <strong>Digital Innovation:</strong> Reels, campaigns, and websites that engage your audience.
+                    </li>
+                </ul>
+                <a href="#contact" class="btn btn-danger mt-4" style="border-radius:50px; padding:12px 35px; font-weight:600; transition:0.3s;">Work With Us</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating shapes for premium feel -->
+    <div style="position:absolute; width:150px; height:150px; background: rgba(255,75,43,0.1); border-radius:50%; top:-30px; right:-30px; transform: rotate(20deg);"></div>
+    <div style="position:absolute; width:200px; height:200px; background: rgba(255,75,43,0.05); border-radius:50%; bottom:-50px; left:-50px; transform: rotate(-25deg);"></div>
+</section>
+
+
+<!-- Services -->
+<section class="section" id="services" style="background: linear-gradient(135deg, #f9f9f9, #fff3f0); padding:100px 20px;">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h2 style="font-size:2.8rem; font-weight:700; color:#ff4b2b;">Our Services</h2>
+            <p style="color:#555; max-width:600px; margin:0 auto;">We offer creative and strategic solutions to help your brand stand out in the digital world.</p>
+        </div>
+        <div class="row g-4">
+
+            <!-- Graphic Design -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="service-box" style="background:#fff; border-radius:25px; padding:30px; box-shadow:0 15px 40px rgba(0,0,0,0.08); transition:0.4s; text-align:center;">
+                    <div class="icon" style="font-size:2.8rem; width:80px; height:80px; line-height:80px; margin:0 auto 20px; border-radius:50%; background:linear-gradient(135deg,#ff416c,#ff4b2b); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 15px rgba(0,0,0,0.1);">🎨</div>
+                    <h5 style="font-size:1.3rem; font-weight:600; margin-bottom:15px;">Graphic Design</h5>
+                    <p style="color:#666; line-height:1.6;">Logos, posters, banners, and identity design that speaks for your brand.</p>
+                </div>
+            </div>
+
+            <!-- Social Media Management -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="service-box" style="background:#fff; border-radius:25px; padding:30px; box-shadow:0 15px 40px rgba(0,0,0,0.08); transition:0.4s; text-align:center;">
+                    <div class="icon" style="font-size:2.8rem; width:80px; height:80px; line-height:80px; margin:0 auto 20px; border-radius:50%; background:linear-gradient(135deg,#ff7e5f,#feb47b); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 15px rgba(0,0,0,0.1);">📱</div>
+                    <h5 style="font-size:1.3rem; font-weight:600; margin-bottom:15px;">Social Media Management</h5>
+                    <p style="color:#666; line-height:1.6;">Strategic planning, reels, stories, and audience engagement that builds trust.</p>
+                </div>
+            </div>
+
+            <!-- Video Production -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="service-box" style="background:#fff; border-radius:25px; padding:30px; box-shadow:0 15px 40px rgba(0,0,0,0.08); transition:0.4s; text-align:center;">
+                    <div class="icon" style="font-size:2.8rem; width:80px; height:80px; line-height:80px; margin:0 auto 20px; border-radius:50%; background:linear-gradient(135deg,#6a11cb,#2575fc); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 15px rgba(0,0,0,0.1);">🎥</div>
+                    <h5 style="font-size:1.3rem; font-weight:600; margin-bottom:15px;">Video Production</h5>
+                    <p style="color:#666; line-height:1.6;">Short reels, event coverage, motion graphics & voice-over edits to tell your story.</p>
+                </div>
+            </div>
+
+            <!-- Website Design -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="service-box" style="background:#fff; border-radius:25px; padding:30px; box-shadow:0 15px 40px rgba(0,0,0,0.08); transition:0.4s; text-align:center;">
+                    <div class="icon" style="font-size:2.8rem; width:80px; height:80px; line-height:80px; margin:0 auto 20px; border-radius:50%; background:linear-gradient(135deg,#43cea2,#185a9d); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 15px rgba(0,0,0,0.1);">🌐</div>
+                    <h5 style="font-size:1.3rem; font-weight:600; margin-bottom:15px;">Website Design</h5>
+                    <p style="color:#666; line-height:1.6;">From static to Laravel-powered sites – beautiful, responsive, and SEO-ready designs.</p>
+                </div>
+            </div>
+
+            <!-- Political Branding -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="service-box" style="background:#fff; border-radius:25px; padding:30px; box-shadow:0 15px 40px rgba(0,0,0,0.08); transition:0.4s; text-align:center;">
+                    <div class="icon" style="font-size:2.8rem; width:80px; height:80px; line-height:80px; margin:0 auto 20px; border-radius:50%; background:linear-gradient(135deg,#ff6a00,#ee0979); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 15px rgba(0,0,0,0.1);">📢</div>
+                    <h5 style="font-size:1.3rem; font-weight:600; margin-bottom:15px;">Political Branding</h5>
+                    <p style="color:#666; line-height:1.6;">Campaign visuals, digital posters, and social outreach strategies that influence and engage.</p>
+                </div>
+            </div>
+
+            <!-- Business Branding -->
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="service-box" style="background:#fff; border-radius:25px; padding:30px; box-shadow:0 15px 40px rgba(0,0,0,0.08); transition:0.4s; text-align:center;">
+                    <div class="icon" style="font-size:2.8rem; width:80px; height:80px; line-height:80px; margin:0 auto 20px; border-radius:50%; background:linear-gradient(135deg,#ff4b2b,#ff416c); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 15px rgba(0,0,0,0.1);">💼</div>
+                    <h5 style="font-size:1.3rem; font-weight:600; margin-bottom:15px;">Business Branding</h5>
+                    <p style="color:#666; line-height:1.6;">Launch your business with a complete identity, pitch kits, and a smart digital presence.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Founders Carousel Section -->
+<section id="founders" class="section" style="background: linear-gradient(135deg, #f14970, #ff4b2b); color: #ecd4d4; padding: 80px 20px; position: relative; overflow: hidden;">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h2 style="color:#fff;">Meet Our Founders</h2>
+            <p style="color: #ffe3e3;">Visionaries behind Lokconnect Media Agency</p>
+        </div>
+
+        <!-- Bootstrap Carousel -->
+        <div id="foundersCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+
+                <!-- Founder 1 -->
+                <div class="carousel-item active">
+                    <div class="row align-items-center">
+                        <div class="col-lg-5 col-md-6 text-center mb-4 mb-md-0">
+                            <div style="border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+                                <img src="prasad.jpg" alt="Prasad Kate" class="img-fluid">
+                                <div class="founder-social">
+                                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7 col-md-6">
+                            <h3 style="font-size:2.5rem; font-weight:700;">Prasad Kate</h3>
+                            <p style="font-size:1.1rem; font-weight:500; margin-bottom:15px;">Co-Founder & Head Of Strategy / Client Communication</p>
+                            <p style="line-height:1.6;">
+                                Prasad leads Lokconnect Media Agency with strategic insights and creative solutions to help brands connect with their audience effectively.
+                            </p>
+                            <a href="#contact" class="btn btn-light mt-3" style="border-radius:50px; padding:12px 30px; font-weight:600;">Work With Him</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Founder 2 -->
+                <div class="carousel-item">
+                    <div class="row align-items-center">
+                        <div class="col-lg-5 col-md-6 text-center mb-4 mb-md-0">
+                            <div style="border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+                                <img src="akshay.jpg" alt="Akshay Gawande" class="img-fluid">
+                                <div class="founder-social">
+                                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7 col-md-6">
+                            <h3 style="font-size:2.5rem; font-weight:700;">Akshay Gawande</h3>
+                            <p style="font-size:1.1rem; font-weight:500; margin-bottom:15px;">Co-Founder & Creative Director</p>
+                            <p style="line-height:1.6;">
+                                Akshay drives creativity and innovation at Lokconnect, crafting stunning visuals and campaigns that elevate every brand we work with.
+                            </p>
+                            <a href="#contact" class="btn btn-light mt-3" style="border-radius:50px; padding:12px 30px; font-weight:600;">Work With Him</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Carousel Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#foundersCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#foundersCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section id="team" class="section bg-light">
+    <div class="container text-center">
+        <div class="section-title">
+            <h2>Our Team</h2>
+            <p>Meet the minds behind our mission</p>
+        </div>
+        <div class="row g-4">
+
+            <!-- Prasad -->
+            <div class="col-md-3 col-sm-6 col-12">
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPtB14ua3iE_S7I1o3crdI5yd7SJA4Tgw3mSEgACQFSQ&s" alt="Prasad Kate">
+                    <div class="card-body">
+                        <h5>Prasad Kate</h5>
+                        <p class="text-muted small">Co-Founder & Head Of Strategy / Client Communication</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Akshay -->
+            <div class="col-md-3 col-sm-6 col-12">
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGzD2juGfQ3V2QKpTwUPcblRZuGIDChrCDNw5VkXYK-A&s" alt="Akshay Gawande">
+                    <div class="card-body">
+                        <h5>Akshay Gawande</h5>
+                        <p class="text-muted small">Co-Founder & Creative Director</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rohit -->
+            <div class="col-md-3 col-sm-6 col-12">
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_N4TTZGDvLtnCgTSU0e_u1b6fFP3-4BPfAA&s" alt="Rohit Rathor">
+                    <div class="card-body">
+                        <h5>Rohit Rathor</h5>
+                        <p class="text-muted small">Graphic Designer</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Durgesh -->
+            <div class="col-md-3 col-sm-6 col-12">
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1m1k4hWX_VEejM7F89r9wqRyMez8YWEoNo2m8VM97hA&s" alt="Durgesh Vare">
+                    <div class="card-body">
+                        <h5>Durgesh Vare</h5>
+                        <p class="text-muted small">Social Media Manager</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact" style="background: linear-gradient(135deg, #fff0f5, #ffe6e1); padding:100px 20px; position:relative; overflow:hidden;">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h2 style="font-size:2.8rem; font-weight:700; color:#ff4b2b;">Get In Touch</h2>
+            <p style="color:#555; max-width:600px; margin:0 auto;">Have a project or idea? Reach out to us and let's create something amazing together.</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-12">
+                <div style="background:#fff; padding:40px 30px; border-radius:25px; box-shadow:0 15px 40px rgba(0,0,0,0.08); transition:0.4s;">
+                    <form>
+                        <input type="text" class="form-control" placeholder="Your Name" style="border-radius:15px; padding:15px; margin-bottom:20px; border:1px solid #ddd; transition:0.3s;">
+                        <input type="email" class="form-control" placeholder="Your Email" style="border-radius:15px; padding:15px; margin-bottom:20px; border:1px solid #ddd; transition:0.3s;">
+                        <textarea class="form-control" rows="5" placeholder="Your Message" style="border-radius:15px; padding:15px; margin-bottom:20px; border:1px solid #ddd; transition:0.3s;"></textarea>
+                        <button type="submit" class="btn btn-danger w-100" style="border-radius:50px; padding:15px; font-weight:600; font-size:1.1rem; transition:0.3s;">Send Message</button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p style="margin-bottom:5px; font-size:1.05rem;">📞 <a href="tel:+918800067000" style="color:#ff4b2b; text-decoration:none; transition:0.3s;">+91-8800067000</a></p>
+                        <p style="margin-bottom:10px; font-size:1.05rem;">📧 <a href="mailto:contact@lokconnect.in" style="color:#ff4b2b; text-decoration:none; transition:0.3s;">contact@lokconnect.in</a></p>
+                        <a href="https://wa.me/919579451599" class="btn btn-success mt-2" style="border-radius:50px; padding:12px 30px; font-weight:600; box-shadow:0 8px 25px rgba(0,0,0,0.15); transition:0.3s;">Chat on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Optional floating shapes for premium feel -->
+    <div style="position:absolute; width:200px; height:200px; background: rgba(255,75,43,0.1); border-radius:50%; top:-50px; left:-50px; transform: rotate(30deg);"></div>
+    <div style="position:absolute; width:250px; height:250px; background: rgba(255,75,43,0.05); border-radius:50%; bottom:-60px; right:-60px; transform: rotate(-45deg);"></div>
+</section>
+
+<!-- Add hover effect on inputs/buttons -->
+<style>
+.contact-form input:focus, .contact-form textarea:focus {
+    outline:none;
+    border-color:#ff4b2b;
+    box-shadow:0 0 15px rgba(255,75,43,0.2);
+}
+.btn-danger:hover {
+    background:#ff416c;
+    transform: scale(1.05);
+}
+.btn-success:hover {
+    transform: scale(1.05);
+    box-shadow:0 12px 30px rgba(0,0,0,0.2);
+}
+</style>
+
+
+<!-- Footer -->
+<div class="footer">
+    <p>&copy; 2025 Lokconnect Media Agency. All Rights Reserved.</p>
+    <div class="social-icons mt-2">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
